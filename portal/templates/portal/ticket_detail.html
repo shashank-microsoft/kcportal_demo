@@ -1,0 +1,19 @@
+{% extends "portal/base.html" %}
+{% block title %}Ticket #{{ ticket.id }} &middot; KC Portal{% endblock %}
+{% block content %}
+<a class="btn-link" href="{% url 'ticket_list' %}">&larr; Back to tickets</a>
+<section class="card">
+  <div class="card-header">
+    <h1>#{{ ticket.id }} {{ ticket.title }}</h1>
+    <span class="badge st-{{ ticket.status }}">{{ ticket.get_status_display }}</span>
+  </div>
+  <dl class="meta">
+    <dt>Priority</dt><dd><span class="badge pri-{{ ticket.priority }}">{{ ticket.get_priority_display }}</span></dd>
+    <dt>Assignee</dt><dd>{{ ticket.assignee.username|default:"Unassigned" }}</dd>
+    <dt>Created</dt><dd>{{ ticket.created_at|date:"Y-m-d H:i" }}</dd>
+    <dt>Updated</dt><dd>{{ ticket.updated_at|date:"Y-m-d H:i" }}</dd>
+  </dl>
+  <h3>Description</h3>
+  <p class="description">{{ ticket.description|linebreaksbr|default:"No description provided." }}</p>
+</section>
+{% endblock %}

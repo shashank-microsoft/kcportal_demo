@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}KC Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'portal/styles.css' %}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">KC</span>
+      <span class="brand-name">Kyndryl Portal</span>
+      <span class="brand-env">Azure Demo</span>
+    </div>
+    <nav class="navlinks">
+      <a href="{% url 'home' %}">Dashboard</a>
+      <a href="{% url 'ticket_list' %}">Tickets</a>
+      <a href="{% url 'health' %}">Health</a>
+      {% if user.is_authenticated %}
+        <span class="user-pill">{{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}" class="logout-form">{% csrf_token %}
+          <button type="submit" class="linkish">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn-primary">Sign in</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      <ul class="messages">
+        {% for m in messages %}<li class="msg msg-{{ m.tags }}">{{ m }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>KC Portal Demo &middot; Azure App Service + Azure SQL + Application Gateway</span>
+  </footer>
+</body>
+</html>

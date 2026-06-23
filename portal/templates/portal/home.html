@@ -1,0 +1,50 @@
+{% extends "portal/base.html" %}
+{% block title %}Dashboard &middot; KC Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome to KC Portal</h1>
+  <p>This is a demo of the Kyndryl customer portal running on <strong>Azure App Service</strong>, with data served from <strong>Azure SQL Database</strong>, fronted by an <strong>Azure Application Gateway (L7 load balancer)</strong>.</p>
+</section>
+
+<section class="card-grid">
+  <div class="card stat">
+    <div class="stat-num">{{ stats.total }}</div>
+    <div class="stat-label">Total tickets</div>
+  </div>
+  <div class="card stat stat-open">
+    <div class="stat-num">{{ stats.open }}</div>
+    <div class="stat-label">Open</div>
+  </div>
+  <div class="card stat stat-progress">
+    <div class="stat-num">{{ stats.in_progress }}</div>
+    <div class="stat-label">In progress</div>
+  </div>
+  <div class="card stat stat-resolved">
+    <div class="stat-num">{{ stats.resolved }}</div>
+    <div class="stat-label">Resolved</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Recent tickets</h2>
+    <a class="btn-link" href="{% url 'ticket_list' %}">View all &rarr;</a>
+  </div>
+  <table class="table">
+    <thead><tr><th>#</th><th>Title</th><th>Priority</th><th>Status</th><th>Assignee</th></tr></thead>
+    <tbody>
+      {% for t in recent %}
+      <tr>
+        <td>#{{ t.id }}</td>
+        <td>{{ t.title }}</td>
+        <td><span class="badge pri-{{ t.priority }}">{{ t.get_priority_display }}</span></td>
+        <td><span class="badge st-{{ t.status }}">{{ t.get_status_display }}</span></td>
+        <td>{{ t.assignee.username|default:"—" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="muted">No tickets yet. Run the seed command to populate data.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
